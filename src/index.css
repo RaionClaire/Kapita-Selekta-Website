@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Pastel Theme Colors */
+    --background: 48 100% 97%;
+    --foreground: 250 35% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 250 35% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 35% 25%;
+
+    --primary: 200 60% 70%;
+    --primary-foreground: 250 35% 25%;
+
+    --secondary: 150 45% 80%;
+    --secondary-foreground: 250 35% 25%;
+
+    --muted: 270 50% 90%;
+    --muted-foreground: 250 20% 45%;
+
+    --accent: 340 70% 85%;
+    --accent-foreground: 250 35% 25%;
+
+    --success: 140 50% 75%;
+    --success-foreground: 250 35% 25%;
+
+    --destructive: 0 70% 75%;
+    --destructive-foreground: 250 35% 25%;
+
+    --border: 200 30% 88%;
+    --input: 200 30% 88%;
+    --ring: 200 60% 70%;
+
+    --radius: 1rem;
+
+    /* Custom Pastel Palette */
+    --pastel-blue: 200 60% 80%;
+    --pastel-green: 150 45% 80%;
+    --pastel-pink: 340 70% 88%;
+    --pastel-purple: 270 50% 85%;
+    --pastel-cream: 48 100% 95%;
+    
+    /* Gradients */
+    --gradient-soft: linear-gradient(135deg, hsl(var(--pastel-blue)) 0%, hsl(var(--pastel-purple)) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(var(--pastel-pink)) 0%, hsl(var(--pastel-cream)) 100%);
+    --gradient-fresh: linear-gradient(135deg, hsl(var(--pastel-green)) 0%, hsl(var(--pastel-blue)) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(200, 220, 240, 0.3);
+    --shadow-hover: 0 8px 30px rgba(200, 220, 240, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out 1s infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
